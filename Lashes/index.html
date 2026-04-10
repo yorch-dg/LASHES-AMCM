@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glam Lashes Studio | Pestañas de Lujo</title>
+  <meta name="description" content="Salón de pestañas profesional. Extensiones clásicas, volumen, híbridas y mega volumen. Reserva tu cita hoy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Floating particles background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">Glam <em>Lashes</em></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#reservas">Reservas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('reservas').scrollIntoView({behavior:'smooth'})">Reservar Cita</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg">
+      <img src="images/lashes_hero.png" alt="Glam Lashes Hero" class="hero-img" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge reveal-up">✦ Studio Premium de Pestañas</div>
+      <h1 class="hero-title reveal-up">
+        <span class="title-line">Despierta</span>
+        <span class="title-line gradient-text">Tu Mirada</span>
+      </h1>
+      <p class="hero-subtitle reveal-up">Extensiones de pestañas profesionales que realzan tu belleza natural con técnicas de vanguardia y productos de alta gama.</p>
+      <div class="hero-buttons reveal-up">
+        <button class="btn-primary" onclick="document.getElementById('reservas').scrollIntoView({behavior:'smooth'})">
+          <span>Reservar Ahora</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-secondary" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">Ver Servicios</button>
+      </div>
+      <div class="hero-stats reveal-up">
+        <div class="stat"><span class="stat-num" data-target="500">0</span><span>+</span><small>Clientas Felices</small></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="4">0</span><span></span><small>Tipos de Extensión</small></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="5">0</span><span>★</span><small>Calificación</small></div>
+      </div>
+    </div>
+    <div class="hero-scroll-cue">
+      <span>Descubre más</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section services" id="servicios">
+    <div class="section-header">
+      <span class="section-tag">Nuestros Servicios</span>
+      <h2 class="section-title">Técnicas <span class="gradient-text">Exclusivas</span></h2>
+      <p class="section-desc">Cada aplicación está personalizada para resaltar tu belleza única</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card" id="svc-classic">
+        <div class="service-img-wrap">
+          <img src="images/lashes_classic.png" alt="Pestañas Clásicas" class="service-img" />
+          <div class="service-img-overlay"></div>
+          <div class="service-badge">1:1</div>
+        </div>
+        <div class="service-body">
+          <h3>Clásicas</h3>
+          <p>La técnica más natural: una extensión por pestaña. Perfecta para quienes buscan definición sin exageración. Resultado elegante y sofisticado.</p>
+          <ul class="service-features">
+            <li>✓ Aspecto 100% natural</li>
+            <li>✓ Duración de 3-4 semanas</li>
+            <li>✓ Ideal para uso diario</li>
+          </ul>
+          <div class="service-footer">
+            <span class="service-price">Desde $350 MXN</span>
+            <button class="btn-book" onclick="selectService('Clásicas')">Reservar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card featured" id="svc-volume">
+        <div class="featured-label">⭐ Más Popular</div>
+        <div class="service-img-wrap">
+          <img src="images/lashes_volume.png" alt="Pestañas Volumen" class="service-img" />
+          <div class="service-img-overlay"></div>
+          <div class="service-badge">2D-6D</div>
+        </div>
+        <div class="service-body">
+          <h3>Volumen Ruso</h3>
+          <p>Abanicos de 2 a 6 extensiones ultra-finas por pestaña. Efecto esponjoso y dramático que dura más que las clásicas con un peso mínimo.</p>
+          <ul class="service-features">
+            <li>✓ Máxima densidad y drama</li>
+            <li>✓ Duración de 4-5 semanas</li>
+            <li>✓ Perfectas para eventos</li>
+          </ul>
+          <div class="service-footer">
+            <span class="service-price">Desde $550 MXN</span>
+            <button class="btn-book" onclick="selectService('Volumen Ruso')">Reservar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card" id="svc-hybrid">
+        <div class="service-img-wrap">
+          <img src="images/lashes_hybrid.png" alt="Pestañas Híbridas" class="service-img" />
+          <div class="service-img-overlay"></div>
+          <div class="service-badge">Mixto</div>
+        </div>
+        <div class="service-body">
+          <h3>Híbridas</h3>
+          <p>La combinación perfecta: 70% volumen y 30% clásicas. Textura variada que crea un look despeinado y seductor de alta costura.</p>
+          <ul class="service-features">
+            <li>✓ Mix textura única</li>
+            <li>✓ Duración de 4 semanas</li>
+            <li>✓ Glamour natural</li>
+          </ul>
+          <div class="service-footer">
+            <span class="service-price">Desde $480 MXN</span>
+            <button class="btn-book" onclick="selectService('Híbridas')">Reservar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card" id="svc-mega">
+        <div class="service-img-wrap">
+          <img src="images/lashes_mega.png" alt="Mega Volumen" class="service-img" />
+          <div class="service-img-overlay"></div>
+          <div class="service-badge">16D+</div>
+        </div>
+        <div class="service-body">
+          <h3>Mega Volumen</h3>
+          <p>El máximo dramatismo: abanicos de 10 a 16+ extensiones ultra finas. Un impacto visual incomparable para quien quiere brillar con intensidad.</p>
+          <ul class="service-features">
+            <li>✓ Drama extremo y glamour</li>
+            <li>✓ Duración de 5-6 semanas</li>
+            <li>✓ Para looks audaces</li>
+          </ul>
+          <div class="service-footer">
+            <span class="service-price">Desde $700 MXN</span>
+            <button class="btn-book" onclick="selectService('Mega Volumen')">Reservar</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="section gallery-section" id="galeria">
+    <div class="section-header">
+      <span class="section-tag">Galería</span>
+      <h2 class="section-title">Nuestros <span class="gradient-text">Trabajos</span></h2>
+      <p class="section-desc">Cada mirada cuenta una historia única</p>
+    </div>
+    <div class="gallery-carousel" id="galleryCarousel">
+      <div class="gallery-track" id="galleryTrack">
+        <div class="gallery-item">
+          <img src="images/lashes_hero.png" alt="Trabajo 1" />
+          <div class="gallery-caption">Look Dramático</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/lashes_classic.png" alt="Trabajo 2" />
+          <div class="gallery-caption">Clásico Natural</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/lashes_volume.png" alt="Trabajo 3" />
+          <div class="gallery-caption">Volumen Ruso</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/lashes_hybrid.png" alt="Trabajo 4" />
+          <div class="gallery-caption">Híbrido Glam</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/lashes_mega.png" alt="Trabajo 5" />
+          <div class="gallery-caption">Mega Volumen</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/lashes_hero.png" alt="Trabajo 6" />
+          <div class="gallery-caption">Cita Especial</div>
+        </div>
+      </div>
+      <button class="gallery-btn prev" id="galleryPrev" aria-label="Anterior">&#8249;</button>
+      <button class="gallery-btn next" id="galleryNext" aria-label="Siguiente">&#8250;</button>
+    </div>
+    <div class="gallery-dots" id="galleryDots"></div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="section testimonials">
+    <div class="section-header">
+      <span class="section-tag">Opiniones</span>
+      <h2 class="section-title">Lo que dicen <span class="gradient-text">nuestras clientas</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"¡Me encantaron mis pestañas! Son precisamente como las pedí. El servicio fue increíble y el ambiente del estudio es muy relajante."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">S</div>
+          <div><strong>Sofía M.</strong><small>Pestañas Híbridas</small></div>
+        </div>
+      </div>
+      <div class="testimonial-card featured-test">
+        <div class="stars">★★★★★</div>
+        <p>"Llevo 6 meses siendo clienta y jamás me han decepcionado. Mis pestañas de volumen ruso duran perfectas. ¡100% recomendadas!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">V</div>
+          <div><strong>Valentina R.</strong><small>Volumen Ruso</small></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"El resultado superó mis expectativas. Las pestañas se ven muy naturales y duraré más tiempo sin maquillaje. ¡Excelente trabajo!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div><strong>Andrea L.</strong><small>Pestañas Clásicas</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVAS -->
+  <section class="section booking-section" id="reservas">
+    <div class="booking-wrapper">
+      <div class="booking-info">
+        <span class="section-tag">Reserva tu Cita</span>
+        <h2 class="section-title">Agenda tu <span class="gradient-text">Transformación</span></h2>
+        <p>Elige el servicio que más te guste y selecciona el horario que mejor se adapte a ti. Te esperamos con las mejores extensiones de pestañas.</p>
+        <div class="booking-perks">
+          <div class="perk">
+            <div class="perk-icon">🕐</div>
+            <div><strong>Horario Flexible</strong><small>Lun-Sáb 9am - 8pm</small></div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">🌹</div>
+            <div><strong>Ambiente Premium</strong><small>Estudio privado y exclusivo</small></div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">✨</div>
+            <div><strong>Garantía de Calidad</strong><small>Productos de alta gama</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="booking-form-wrap">
+        <form class="booking-form" id="bookingForm" onsubmit="handleBooking(event)">
+          <h3>Formulario de Reserva</h3>
+          <div class="form-group">
+            <label for="bookName">Nombre Completo *</label>
+            <input type="text" id="bookName" placeholder="Tu nombre" required />
+          </div>
+          <div class="form-group">
+            <label for="bookPhone">WhatsApp / Teléfono *</label>
+            <input type="tel" id="bookPhone" placeholder="+52 999 000 0000" required />
+          </div>
+          <div class="form-group">
+            <label for="bookEmail">Correo Electrónico</label>
+            <input type="email" id="bookEmail" placeholder="tu@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="bookService">Servicio *</label>
+            <select id="bookService" required>
+              <option value="">Selecciona un servicio</option>
+              <option value="Clásicas">Pestañas Clásicas — $350 MXN</option>
+              <option value="Híbridas">Pestañas Híbridas — $480 MXN</option>
+              <option value="Volumen Ruso">Volumen Ruso — $550 MXN</option>
+              <option value="Mega Volumen">Mega Volumen — $700 MXN</option>
+              <option value="Relleno">Relleno (Mantenimiento)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bookDate">Fecha *</label>
+              <input type="date" id="bookDate" required />
+            </div>
+            <div class="form-group">
+              <label for="bookTime">Hora *</label>
+              <select id="bookTime" required>
+                <option value="">Selecciona</option>
+                <option>9:00 AM</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>12:00 PM</option>
+                <option>1:00 PM</option>
+                <option>3:00 PM</option>
+                <option>4:00 PM</option>
+                <option>5:00 PM</option>
+                <option>6:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bookNotes">Notas adicionales</label>
+            <textarea id="bookNotes" placeholder="Alguna preferencia o comentario especial..." rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn-primary btn-full" id="bookSubmit">
+            <span>Confirmar Reserva</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+        <div class="booking-success" id="bookingSuccess" style="display:none;">
+          <div class="success-icon">✦</div>
+          <h3>¡Reserva Confirmada!</h3>
+          <p>Gracias, <strong id="successName"></strong>. Nos pondremos en contacto contigo pronto para confirmar tu cita por WhatsApp.</p>
+          <button class="btn-primary" onclick="resetBooking()">Hacer otra reserva</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="section contact-section" id="contacto">
+    <div class="section-header">
+      <span class="section-tag">Contáctanos</span>
+      <h2 class="section-title">Estamos <span class="gradient-text">Para Ti</span></h2>
+    </div>
+    <div class="contact-grid">
+      <a href="https://wa.me/529990000000" target="_blank" class="contact-card" id="contact-wa">
+        <div class="contact-icon whatsapp-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <h4>WhatsApp</h4>
+        <p>+52 999 000 0000</p>
+        <span class="contact-link">Escríbenos →</span>
+      </a>
+      <a href="https://instagram.com/glamlashes" target="_blank" class="contact-card" id="contact-ig">
+        <div class="contact-icon instagram-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </div>
+        <h4>Instagram</h4>
+        <p>@glamlashes</p>
+        <span class="contact-link">Síguenos →</span>
+      </a>
+      <a href="https://facebook.com/glamlashes" target="_blank" class="contact-card" id="contact-fb">
+        <div class="contact-icon facebook-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </div>
+        <h4>Facebook</h4>
+        <p>Glam Lashes Studio</p>
+        <span class="contact-link">Visítanos →</span>
+      </a>
+      <div class="contact-card" id="contact-loc">
+        <div class="contact-icon location-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h4>Ubicación</h4>
+        <p>Calle Belleza 123, Col. Centro</p>
+        <span class="contact-link">Ver en Maps →</span>
+      </div>
+    </div>
+
+    <!-- Social media floating bar -->
+    <div class="social-bar">
+      <span>Síguenos</span>
+      <a href="https://instagram.com/glamlashes" target="_blank" class="social-pill instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+      <a href="https://facebook.com/glamlashes" target="_blank" class="social-pill facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
+      </a>
+      <a href="https://tiktok.com/@glamlashes" target="_blank" class="social-pill tiktok">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.67a8.19 8.19 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg>
+        TikTok
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="logo-icon">✦</span>
+          <span class="logo-text">Glam <em>Lashes</em></span>
+        </div>
+        <p>Transformamos miradas, creamos confianza. Studio premium de extensiones de pestañas.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="#servicios">Pestañas Clásicas</a></li>
+          <li><a href="#servicios">Volumen Ruso</a></li>
+          <li><a href="#servicios">Híbridas</a></li>
+          <li><a href="#servicios">Mega Volumen</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="https://wa.me/529990000000">WhatsApp</a></li>
+          <li><a href="https://instagram.com/glamlashes">Instagram</a></li>
+          <li><a href="https://facebook.com/glamlashes">Facebook</a></li>
+          <li><a href="#contacto">Ubicación</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Glam Lashes Studio. Todos los derechos reservados.</p>
+      <p>Hecho con 💗 para hermosas miradas</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp floating button -->
+  <a href="https://wa.me/529990000000" target="_blank" class="wa-float" id="waFloat" aria-label="WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="wa-tooltip">¡Escríbenos!</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
