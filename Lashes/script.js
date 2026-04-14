@@ -203,15 +203,40 @@ function handleBooking(e) {
   btn.innerHTML = '<span>Enviando...</span>';
   btn.disabled = true;
 
+  // Recopilar datos del formulario
+  const nombre   = document.getElementById('bookName').value.trim();
+  const telefono = document.getElementById('bookPhone').value.trim();
+  const email    = document.getElementById('bookEmail').value.trim();
+  const servicio = document.getElementById('bookService').value;
+  const notas    = document.getElementById('bookNotes').value.trim();
+
+  // Construir mensaje para WhatsApp
+  let mensaje =
+    `🌸 *Nueva Solicitud de Cita - Anithaa Lashes*\n\n` +
+    `👤 *Nombre:* ${nombre}\n` +
+    `📱 *Teléfono:* ${telefono}\n` +
+    (email ? `📧 *Email:* ${email}\n` : '') +
+    `💅 *Servicio:* ${servicio}\n` +
+    (notas ? `📝 *Notas:* ${notas}\n` : '') +
+    `\n📅 _Pendiente asignar fecha y hora_\n` +
+    `\n✨ ¡Gracias por elegir Anithaa Lashes!`;
+
+  // Número de WhatsApp del negocio (sin + ni espacios)
+  const numeroWA = '524141219666'; // WhatsApp del negocio
+
+  const url = `https://wa.me/${numeroWA}?text=${encodeURIComponent(mensaje)}`;
+
   setTimeout(() => {
-    const name = document.getElementById('bookName').value.split(' ')[0];
-    document.getElementById('successName').textContent = name;
+    // Mostrar mensaje de éxito
+    const primerNombre = nombre.split(' ')[0];
+    document.getElementById('successName').textContent = primerNombre;
     document.getElementById('bookingForm').style.display = 'none';
     document.getElementById('bookingSuccess').style.display = 'block';
-
-    // Scroll to success
     document.getElementById('bookingSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }, 1200);
+
+    // Abrir WhatsApp con los datos
+    window.open(url, '_blank');
+  }, 1000);
 }
 
 function resetBooking() {
