@@ -204,25 +204,26 @@ function handleBooking(e) {
   btn.disabled = true;
 
   // Recopilar datos del formulario
-  const nombre   = document.getElementById('bookName').value.trim();
+  const nombre = document.getElementById('bookName').value.trim();
   const telefono = document.getElementById('bookPhone').value.trim();
-  const email    = document.getElementById('bookEmail').value.trim();
+  const email = document.getElementById('bookEmail').value.trim();
   const servicio = document.getElementById('bookService').value;
-  const notas    = document.getElementById('bookNotes').value.trim();
+  const notas = document.getElementById('bookNotes').value.trim();
 
-  // Construir mensaje para WhatsApp
+  // Simbolos compatibles con WhatsApp en todas las plataformas
   let mensaje =
-    `🌸 *Nueva Solicitud de Cita - Anithaa Lashes*\n\n` +
-    `👤 *Nombre:* ${nombre}\n` +
-    `📱 *Teléfono:* ${telefono}\n` +
-    (email ? `📧 *Email:* ${email}\n` : '') +
-    `💅 *Servicio:* ${servicio}\n` +
-    (notas ? `📝 *Notas:* ${notas}\n` : '') +
-    `\n📅 _Pendiente asignar fecha y hora_\n` +
-    `\n✨ ¡Gracias por elegir Anithaa Lashes!`;
+    '\u2605\u2605\u2605 *NUEVA CITA - Anithaa Lashes* \u2605\u2605\u2605\n\n' +
+    '\u2022 *Nombre:* '   + nombre   + '\n' +
+    '\u2022 *Tel\u00e9fono:* ' + telefono + '\n' +
+    (email ? '\u2022 *Email:* ' + email + '\n' : '') +
+    '\u2022 *Servicio:* ' + servicio + '\n' +
+    (notas ? '\u2022 *Notas:* ' + notas + '\n' : '') +
+    '\n\u25B7 _Pendiente acordar fecha y hora_\n' +
+    '\n\u2605 *\u00a1Gracias por elegir Anithaa Lashes!* \u2605\n' +
+    '\u2737\u2737 _Te contactamos pronto_ \u2737\u2737';
 
   // Número de WhatsApp del negocio (sin + ni espacios)
-  const numeroWA = '524141219666'; // WhatsApp del negocio
+  const numeroWA = '5214141045239'; // WhatsApp del negocio
 
   const url = `https://wa.me/${numeroWA}?text=${encodeURIComponent(mensaje)}`;
 
