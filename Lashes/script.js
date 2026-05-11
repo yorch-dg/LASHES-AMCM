@@ -210,17 +210,16 @@ function handleBooking(e) {
   const servicio = document.getElementById('bookService').value;
   const notas = document.getElementById('bookNotes').value.trim();
 
-  // Simbolos compatibles con WhatsApp en todas las plataformas
+  // Mensaje limpio
   let mensaje =
-    '\u2605\u2605\u2605 *NUEVA CITA - Anithaa Lashes* \u2605\u2605\u2605\n\n' +
-    '\u2022 *Nombre:* '   + nombre   + '\n' +
-    '\u2022 *Tel\u00e9fono:* ' + telefono + '\n' +
-    (email ? '\u2022 *Email:* ' + email + '\n' : '') +
-    '\u2022 *Servicio:* ' + servicio + '\n' +
-    (notas ? '\u2022 *Notas:* ' + notas + '\n' : '') +
-    '\n\u25B7 _Pendiente acordar fecha y hora_\n' +
-    '\n\u2605 *\u00a1Gracias por elegir Anithaa Lashes!* \u2605\n' +
-    '\u2737\u2737 _Te contactamos pronto_ \u2737\u2737';
+    '*NUEVA CITA - Anithaa Lashes*\n\n' +
+    '*Nombre:* ' + nombre + '\n' +
+    '*Telefono:* ' + telefono + '\n' +
+    (email ? '*Email:* ' + email + '\n' : '') +
+    '*Servicio:* ' + servicio + '\n' +
+    (notas ? '*Notas:* ' + notas + '\n' : '') +
+    '\nPendiente acordar fecha y hora.\n' +
+    '\nGracias por elegir Anithaa Lashes.';
 
   // Número de WhatsApp del negocio (sin + ni espacios)
   const numeroWA = '5214141045239'; // WhatsApp del negocio
